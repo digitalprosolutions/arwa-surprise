@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From Mehrooz · New Year Surprise for Madam Arwa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #020103;
+      --onyx: #070409;
+      --panel: rgba(14, 8, 14, 0.88);
+      --gold: #d4af37;
+      --gold-bright: #fff3c4;
+      --gold-light: #fbf0cf;
+      --gold-deep: #8c6716;
+      --crimson: #8b1e31;
+      --rose: #d91e4e;
+      --rose-soft: #fb7185;
+      --text: #fbf7f0;
+      --muted: #bdb2a7;
+      --hairline: rgba(212, 175, 55, 0.28);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+      perspective: 1600px;
+    }
+
+    /* ================= GRAND BACKDROP ================= */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 72% 58% at 12% 8%, rgba(139, 30, 49, 0.46), transparent 62%),
+        radial-gradient(ellipse 65% 58% at 88% 90%, rgba(212, 175, 55, 0.24), transparent 62%),
+        radial-gradient(ellipse 50% 45% at 50% 45%, rgba(38, 16, 46, 0.72), transparent 72%),
+        linear-gradient(180deg, #09040c 0%, #020103 100%);
+    }
+
+    .backdrop::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.88) 100%);
+    }
+
+    .backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .silk-beam {
+      position: fixed;
+      inset: -48%;
+      z-index: 0;
+      pointer-events: none;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(212, 175, 55, 0.065) 42deg,
+        transparent 95deg,
+        rgba(139, 30, 49, 0.095) 195deg,
+        transparent 260deg,
+        rgba(255, 243, 196, 0.04) 320deg,
+        transparent 360deg
+      );
+      animation: silkSpin 48s linear infinite;
+    }
+
+    @keyframes silkSpin { to { transform: rotate(360deg); } }
+
+    .grand-frame {
+      position: fixed;
+      inset: 14px;
+      z-index: 8;
+      pointer-events: none;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: inset 0 0 60px rgba(212, 175, 55, 0.055), 0 0 40px rgba(0,0,0,0.8);
+    }
+
+    .grand-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.11);
+    }
+
+    .grand-frame::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.045);
+    }
+
+    .corner { position: absolute; width: 48px; height: 48px; opacity: 0.92; }
+    .c-tl { top: 5px; left: 5px; }
+    .c-tr { top: 5px; right: 5px; transform: scaleX(-1); }
+    .c-bl { bottom: 5px; left: 5px; transform: scaleY(-1); }
+    .c-br { bottom: 5px; right: 5px; transform: scale(-1, -1); }
+
+    #stars, #goldDust, #petals, #confetti, #fireworks {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    #stars { z-index: 1; }
+    #goldDust { z-index: 2; }
+    #petals { z-index: 3; }
+    #confetti { z-index: 4; }
+    #fireworks { z-index: 5; }
+
+    /* ================= TOP BAR ================= */
+    .top-bar {
+      position: fixed;
+      top: 26px;
+      left: 32px;
+      right: 32px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .monogram {
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.92;
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+      pointer-events: auto;
+    }
+
+    .music-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 17px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: rgba(10, 6, 12, 0.76);
+      backdrop-filter: blur(22px);
+      color: var(--gold-light);
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.35s var(--ease);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.55);
+    }
+
+    .music-pill:hover {
+      border-color: rgba(212, 175, 55, 0.72);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .eq span { width: 2px; height: 4px; background: var(--gold-bright); border-radius: 2px; }
+
+    .music-pill.playing .eq span {
+      animation: eqWave 0.85s ease-in-out infinite alternate;
+    }
+    .music-pill.playing .eq span:nth-child(2) { animation-delay: 0.14s; }
+    .music-pill.playing .eq span:nth-child(3) { animation-delay: 0.28s; }
+    .music-pill.playing .eq span:nth-child(4) { animation-delay: 0.42s; }
+
+    @keyframes eqWave { from { height: 3px; } to { height: 12px; } }
+
+    /* ================= MUSIC TAP HINT ================= */
+    .tap-hint {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 45;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(15, 9, 16, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--gold-light);
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.45s var(--ease);
+      box-shadow: 0 12px 34px rgba(0,0,0,0.7), 0 0 26px rgba(212, 175, 55, 0.25);
+      backdrop-filter: blur(12px);
+      white-space: nowrap;
+    }
+
+    .tap-hint.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      animation: hintGlow 1.8s ease-in-out infinite;
+    }
+
+    @keyframes hintGlow {
+      0%, 100% { box-shadow: 0 12px 34px rgba(0,0,0,0.7), 0 0 20px rgba(212, 175, 55, 0.22); }
+      50% { box-shadow: 0 12px 34px rgba(0,0,0,0.7), 0 0 38px rgba(212, 175, 55, 0.55); }
+    }
+
+    /* ================= STAGE 1 ================= */
+    .stage-one {
+      position: relative;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease), filter 0.85s ease;
+    }
+
+    .stage-one.hide {
+      opacity: 0;
+      transform: scale(0.85) translateY(-30px);
+      filter: blur(14px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .kicker {
+      font-size: 9px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+      font-weight: 500;
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.55);
+    }
+
+    .stage-title {
+      font-family: 'Cinzel Decorative', 'Cinzel', serif;
+      font-size: clamp(24px, 4.9vw, 40px);
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 26px;
+      line-height: 1.18;
+      background: linear-gradient(135deg, #fff9e6 0%, #e9ca77 45%, #c89d3c 72%, #fff4c7 100%);
+      background-size: 230% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: foilSweep 6s linear infinite;
+    }
+
+    .stage-title em {
+      font-family: 'Alex Brush', cursive;
+      font-size: 1.35em;
+      letter-spacing: 0;
+      padding: 0 8px;
+      font-weight: 400;
+    }
+
+    @keyframes foilSweep { to { background-position: 230% center; } }
+
+    .timepiece {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      margin-bottom: 28px;
+      display: grid;
+      place-items: center;
+    }
+
+    .timepiece svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .dial-ticks { fill: none; stroke: rgba(251, 240, 207, 0.32); stroke-width: 2; stroke-dasharray: 1.2 5.1; }
+    .dial-track { fill: none; stroke: rgba(255, 255, 255, 0.09); stroke-width: 1.2; }
+
+    .dial-arc {
+      fill: none;
+      stroke: url(#imperialGold);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-dasharray: 339.292;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1s linear;
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.85));
+    }
+
+    .orbit-dot {
+      fill: #fff3c4;
+      filter: drop-shadow(0 0 8px #fff3c4);
+      transform-origin: 64px 64px;
+      transition: transform 1s linear;
+    }
+
+    .dial-inner {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: radial-gradient(circle at 35% 30%, rgba(139, 30, 49, 0.36), rgba(5, 3, 7, 0.9) 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 0 22px rgba(0,0,0,0.75), 0 0 34px rgba(212, 175, 55, 0.18);
+    }
+
+    .cd-digit {
+      font-family: 'Cinzel', serif;
+      font-size: 42px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+    }
+
+    .cd-unit {
+      font-size: 7.5px;
+      letter-spacing: 3.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .lux-envelope {
+      position: relative;
+      width: 256px;
+      height: 170px;
+      cursor: pointer;
+      margin-bottom: 24px;
+      animation: floatEnv 4.2s ease-in-out infinite;
+      transition: transform 0.45s var(--ease);
+    }
+
+    .lux-envelope:hover { transform: scale(1.055) translateY(-5px); }
+
+    @keyframes floatEnv {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .env-aura {
+      position: absolute;
+      inset: -44px;
+      background: radial-gradient(circle, rgba(139, 30, 49, 0.62), rgba(212, 175, 55, 0.2) 48%, transparent 72%);
+      filter: blur(26px);
+      z-index: 0;
+    }
+
+    .env-body {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.11) 0%, transparent 42%),
+        linear-gradient(160deg, #3b0e1a 0%, #140509 56%, #210b15 100%);
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      box-shadow: 0 36px 72px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 240, 200, 0.28), inset 0 0 32px rgba(212, 175, 55, 0.09);
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .env-body::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 6px;
+    }
+
+    .env-body::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(150deg, transparent 49.6%, rgba(212,175,55,0.22) 50%, transparent 50.4%),
+        linear-gradient(-150deg, transparent 49.6%, rgba(212,175,55,0.22) 50%, transparent 50.4%);
+    }
+
+    .env-monogram {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      z-index: 4;
+      font-family: 'Cinzel', serif;
+      font-size: 8px;
+      letter-spacing: 3.5px;
+      color: rgba(251, 240, 207, 0.8);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56%;
+      background: linear-gradient(175deg, #521224 0%, #240710 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+      transform-origin: top center;
+      transition: transform 0.95s var(--ease);
+      z-index: 3;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.58);
+    }
+
+    .lux-envelope.open .env-flap { transform: rotateX(178deg); opacity: 0.16; }
+
+    .env-seal {
+      position: absolute;
+      left: 50%;
+      top: 53%;
+      transform: translate(-50%, -50%);
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      z-index: 5;
+      background: radial-gradient(circle at 32% 28%, #f63b60 0%, #a3152f 46%, #4e0511 100%);
+      border: 1.5px solid rgba(255, 232, 184, 0.72);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.8), inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -5px 10px rgba(0,0,0,0.55);
+      display: grid;
+      place-items: center;
+      transition: all 0.65s var(--ease);
+    }
+
+    .lux-envelope.open .env-seal { transform: translate(-50%, -50%) scale(0.12) rotate(120deg); opacity: 0; }
+
+    .env-hint {
+      font-size: 9.5px;
+      letter-spacing: 3.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: hintPulse 2.2s infinite;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; color: var(--gold-bright); }
+    }
+
+    /* ================= STAGE 2: GRAND CARD ================= */
+    .editorial-card {
+      position: relative;
+      z-index: 12;
+      width: min(95%, 700px);
+      max-height: 93vh;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      padding: 38px 36px 36px;
+      border-radius: 8px;
+      background: linear-gradient(160deg, rgba(28, 16, 26, 0.93) 0%, rgba(7, 4, 10, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow: 0 50px 120px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(251, 240, 207, 0.22), inset 0 0 48px rgba(139, 30, 49, 0.18);
+      backdrop-filter: blur(30px);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px) scale(0.93) rotateX(7deg);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+      pointer-events: none;
+      display: none;
+      transform-style: preserve-3d;
+    }
+
+    .editorial-card.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1) rotateX(0deg);
+      pointer-events: auto;
+    }
+
+    .editorial-card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(212, 175, 55, 0.19);
+      pointer-events: none;
+    }
+
+    .editorial-card::after {
+      content: "";
+      position: absolute;
+      inset: 15px;
+      border: 1px solid rgba(212, 175, 55, 0.07);
+      pointer-events: none;
+    }
+
+    .editorial-card::-webkit-scrollbar { width: 4px; }
+    .editorial-card::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.45); }
+
+    .crest {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(139, 30, 49, 0.45), rgba(8, 5, 10, 0.74) 74%);
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      box-shadow: 0 0 40px rgba(217, 30, 78, 0.45);
+    }
+
+    .issue-line {
+      font-family: 'Cinzel', serif;
+      font-size: 8.5px;
+      letter-spacing: 4.5px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .congrats-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-family: 'Cinzel', serif;
+      font-size: 9.5px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: linear-gradient(135deg, rgba(212,175,55,0.16), rgba(139,30,49,0.24));
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.22);
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: 'Cinzel Decorative', 'Cinzel', serif;
+      font-size: clamp(22px, 4.2vw, 32px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #fff9e6 0%, #e9ca77 45%, #c89d3c 75%, #fff4c7 100%);
+      background-size: 230% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: foilSweep 7s linear infinite;
+    }
+
+    .honorific {
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+
+    .signature-name {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(50px, 9.5vw, 70px);
+      line-height: 1;
+      color: #ff6b81;
+      text-shadow: 0 0 36px rgba(255, 77, 109, 0.68);
+      margin-bottom: 2px;
+    }
+
+    .sender-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      letter-spacing: 3.6px;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-top: 6px;
+      opacity: 0.92;
+    }
+
+    .gold-divider {
+      width: 150px;
+      height: 1px;
+      margin: 12px auto 16px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      position: relative;
+    }
+
+    .gold-divider::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 10px;
+      color: var(--gold-bright);
+      background: #0d0710;
+      padding: 0 10px;
+    }
+
+    .spread {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      padding: 6px;
+      background: linear-gradient(145deg, rgba(212,175,55,0.68), rgba(139,30,49,0.42), rgba(212,175,55,0.3));
+      box-shadow: 0 24px 54px rgba(0,0,0,0.82);
+      transition: transform 0.5s var(--ease), box-shadow 0.5s ease;
+    }
+
+    .frame:hover { transform: translateY(-6px); box-shadow: 0 30px 64px rgba(212, 175, 55, 0.22); }
+
+    .frame-inner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      background: #120f18;
+      border: 1px solid rgba(0,0,0,0.7);
+    }
+
+    .frame-tall .frame-inner { aspect-ratio: 3 / 3.95; }
+    .frame-mid .frame-inner { aspect-ratio: 3 / 3.35; }
+    .frame-mid { margin-top: 18px; }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.95s var(--ease), filter 0.6s ease;
+      filter: saturate(0.96) contrast(1.06) brightness(0.96);
+    }
+
+    .frame:hover img { transform: scale(1.08); filter: saturate(1.08) contrast(1.1) brightness(1.03); }
+
+    .frame-inner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5,4,8,0.94) 0%, rgba(5,4,8,0.14) 46%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .frame-index {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      font-family: 'Cinzel', serif;
+      font-size: 8.5px;
+      letter-spacing: 2.5px;
+      color: var(--gold-light);
+      background: rgba(5,4,8,0.72);
+      padding: 3px 9px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      backdrop-filter: blur(8px);
+    }
+
+    .frame-label {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      z-index: 2;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--gold-light);
+      text-align: left;
+    }
+
+    .prose-panel {
+      text-align: left;
+      padding: 16px 19px;
+      border-radius: 4px;
+      background: rgba(5, 4, 8, 0.58);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-left: 2px solid var(--gold-bright);
+      margin-bottom: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17.5px;
+      font-style: italic;
+      line-height: 1.7;
+      color: #faf3e6;
+      min-height: 118px;
+      white-space: pre-line;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 1.5px;
+      height: 15px;
+      background: var(--gold-bright);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .poetry-wrap {
+      position: relative;
+      margin-bottom: 18px;
+      padding: 24px 24px 22px;
+      border-radius: 4px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(139, 30, 49, 0.38), transparent 72%),
+        linear-gradient(180deg, rgba(20, 11, 18, 0.88), rgba(8, 5, 10, 0.94));
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      box-shadow: inset 0 0 38px rgba(0,0,0,0.52);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 1s var(--ease), transform 1s var(--ease);
+    }
+
+    .poetry-wrap.visible { opacity: 1; transform: translateY(0); }
+
+    .poetry-wrap::before, .poetry-wrap::after {
+      content: "❖";
+      position: absolute;
+      color: var(--gold-bright);
+      font-size: 10px;
+      opacity: 0.88;
+    }
+    .poetry-wrap::before { top: 8px; left: 10px; }
+    .poetry-wrap::after { bottom: 8px; right: 10px; }
+
+    .poetry-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 8.5px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .poem-lines {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(18px, 3.8vw, 21px);
+      line-height: 1.8;
+      color: #fff8ec;
+      text-align: center;
+    }
+
+    .poem-line {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .poem-line.reveal { opacity: 1; transform: translateY(0); }
+
+    .poem-line.gold {
+      color: var(--gold-light);
+      font-weight: 500;
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.42);
+    }
+
+    .poem-line.crimson {
+      color: #fda4af;
+      font-weight: 500;
+      margin-top: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 29px;
+      border: 1px solid rgba(243, 225, 178, 0.72);
+      border-radius: 2px;
+      background: linear-gradient(135deg, #fbf0cf 0%, #d4af37 50%, #a57d1f 100%);
+      background-size: 210% auto;
+      color: #09060c;
+      font-family: 'Jost', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 14px 38px rgba(212, 175, 55, 0.36);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.45s var(--ease);
+    }
+
+    .cta.show { opacity: 1; transform: translateY(0); }
+
+    .cta:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 20px 52px rgba(212, 175, 55, 0.58);
+    }
+
+    .cta-rose {
+      background: linear-gradient(135deg, rgba(139, 30, 49, 0.92), rgba(82, 12, 27, 0.98));
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      box-shadow: 0 12px 32px rgba(139, 30, 49, 0.52);
+    }
+
+    .cta-rose:hover { border-color: var(--gold-bright); box-shadow: 0 16px 46px rgba(217, 30, 78, 0.62); }
+
+    /* 3D Unfolding Final Letter */
+    .final-letter-wrap {
+      perspective: 1000px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.95s var(--ease), opacity 0.75s ease, margin-top 0.6s ease;
+      scroll-margin-top: 24px;
+    }
+
+    .final-letter-wrap.show {
+      max-height: 780px;
+      opacity: 1;
+      margin-top: 24px;
+    }
+
+    .final-letter {
+      position: relative;
+      padding: 26px 26px 24px;
+      text-align: left;
+      border-radius: 4px;
+      background: linear-gradient(145deg, rgba(48, 18, 29, 0.97), rgba(12, 7, 13, 0.99));
+      border: 1px solid rgba(212, 175, 55, 0.58);
+      box-shadow: 0 26px 56px rgba(0,0,0,0.8), inset 0 0 30px rgba(212, 175, 55, 0.09);
+      transform-origin: top center;
+      transform: rotateX(-80deg);
+      transition: transform 0.95s var(--ease);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18.5px;
+      line-height: 1.82;
+      color: #fcf5e8;
+      white-space: pre-line;
+    }
+
+    .final-letter::before {
+      content: "✦ A HEARTFELT NEW YEAR CONGRATULATION · FOR MADAM ARWA ✦";
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 8px;
+      letter-spacing: 3.8px;
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+    }
+
+    .final-letter-wrap.show .final-letter { transform: rotateX(0deg); }
+
+    .letter-greeting {
+      display: block;
+      font-family: 'Alex Brush', cursive;
+      font-size: 30px;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    .letter-highlight {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .letter-sign-block {
+      margin-top: 16px;
+      text-align: right;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      padding-top: 12px;
+    }
+
+    .letter-sign-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .letter-sign {
+      display: block;
+      font-family: 'Alex Brush', cursive;
+      font-size: 34px;
+      color: var(--gold-bright);
+      line-height: 1.05;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 40;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(15, 9, 16, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15.5px;
+      letter-spacing: 0.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.45s var(--ease);
+      box-shadow: 0 14px 38px rgba(0,0,0,0.72);
+      backdrop-filter: blur(12px);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 540px) {
+      .grand-frame { inset: 8px; }
+      .corner { width: 28px; height: 28px; }
+      .top-bar { top: 15px; left: 15px; right: 15px; }
+      .monogram { font-size: 8px; letter-spacing: 2.5px; }
+      .editorial-card { padding: 26px 17px; }
+      .spread { gap: 10px; }
+      .frame-mid { margin-top: 10px; }
+      .poetry-wrap { padding: 18px 14px; }
+      .tap-hint { font-size: 9.5px; padding: 8px 16px; bottom: 16px; }
+      .final-letter { font-size: 17px; padding: 20px 18px; }
+      .letter-sign { font-size: 28px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="backdrop"></div>
+  <div class="silk-beam"></div>
+
+  <div class="grand-frame">
+    <svg class="corner c-tl" viewBox="0 0 50 50" fill="none">
+      <path d="M2 48V10C2 5.5 5.5 2 10 2H48" stroke="#d4af37" stroke-width="1.2"/>
+      <path d="M8 48V14C8 10.7 10.7 8 14 8H48" stroke="#d4af37" stroke-width="0.6" opacity="0.6"/>
+      <circle cx="8" cy="8" r="2" fill="#fbf0cf"/>
+    </svg>
+    <svg class="corner c-tr" viewBox="0 0 50 50" fill="none">
+      <path d="M2 48V10C2 5.5 5.5 2 10 2H48" stroke="#d4af37" stroke-width="1.2"/>
+      <path d="M8 48V14C8 10.7 10.7 8 14 8H48" stroke="#d4af37" stroke-width="0.6" opacity="0.6"/>
+      <circle cx="8" cy="8" r="2" fill="#fbf0cf"/>
+    </svg>
+    <svg class="corner c-bl" viewBox="0 0 50 50" fill="none">
+      <path d="M2 48V10C2 5.5 5.5 2 10 2H48" stroke="#d4af37" stroke-width="1.2"/>
+      <path d="M8 48V14C8 10.7 10.7 8 14 8H48" stroke="#d4af37" stroke-width="0.6" opacity="0.6"/>
+      <circle cx="8" cy="8" r="2" fill="#fbf0cf"/>
+    </svg>
+    <svg class="corner c-br" viewBox="0 0 50 50" fill="none">
+      <path d="M2 48V10C2 5.5 5.5 2 10 2H48" stroke="#d4af37" stroke-width="1.2"/>
+      <path d="M8 48V14C8 10.7 10.7 8 14 8H48" stroke="#d4af37" stroke-width="0.6" opacity="0.6"/>
+      <circle cx="8" cy="8" r="2" fill="#fbf0cf"/>
+    </svg>
+  </div>
+
+  <canvas id="stars"></canvas>
+  <canvas id="goldDust"></canvas>
+  <canvas id="petals"></canvas>
+  <canvas id="confetti"></canvas>
+  <canvas id="fireworks"></canvas>
+
+  <header class="top-bar">
+    <div class="monogram">FROM MEHROOZ · NEW YEAR SURPRISE FOR MADAM ARWA</div>
+    <button class="music-pill" id="musicBtn" type="button">
+      <span class="eq"><span></span><span></span><span></span><span></span></span>
+      <span id="musicLabel">Sound Off</span>
+    </button>
+  </header>
+
+  <!-- STAGE 1: 10s Countdown + Velvet Surprise Envelope -->
+  <section class="stage-one" id="stageOne">
+    <div class="kicker">A Special New Year Surprise from Mehrooz</div>
+    <h2 class="stage-title">Congratulations &amp; Happy New Year, <em>Arwa</em></h2>
+
+    <div class="timepiece">
+      <svg viewBox="0 0 128 128">
+        <defs>
+          <linearGradient id="imperialGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff4c7" />
+            <stop offset="48%" stop-color="#d4af37" />
+            <stop offset="100%" stop-color="#8b1e31" />
+          </linearGradient>
+        </defs>
+        <circle class="dial-ticks" cx="64" cy="64" r="50" />
+        <circle class="dial-track" cx="64" cy="64" r="54" />
+        <circle class="dial-arc" id="ringArc" cx="64" cy="64" r="54" transform="rotate(-90 64 64)" />
+        <circle class="orbit-dot" id="orbitDot" cx="64" cy="10" r="2.4" />
+      </svg>
+      <div class="dial-inner">
+        <div class="cd-digit" id="cdDigit">10</div>
+        <div class="cd-unit">Seconds</div>
+      </div>
+    </div>
+
+    <div class="lux-envelope" id="luxEnvelope">
+      <div class="env-aura"></div>
+      <div class="env-body"></div>
+      <div class="env-monogram">FROM MEHROOZ · FOR MADAM ARWA</div>
+      <div class="env-flap"></div>
+      <div class="env-seal">
+        <svg width="30" height="30" viewBox="0 0 64 64">
+          <path d="M32 56 C31 45,31 38,32 30" stroke="#fbf0cf" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="32" cy="24" r="15" fill="#fb7185" opacity="0.28"/>
+          <circle cx="32" cy="24" r="11" fill="#fda4af" opacity="0.38"/>
+          <path d="M24 23 C27 15, 37 15, 40 23 C41 28, 36 33, 32 33 C28 33, 23 28, 24 23 Z" fill="#fff1f2" opacity="0.86"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="env-hint" id="envHint">Surprise opens for Arwa in 10s · Tap to Open</div>
+  </section>
+
+  <!-- STAGE 2: Grand New Year Surprise Card -->
+  <main class="editorial-card" id="editorialCard">
+    <div class="crest">
+      <svg width="40" height="40" viewBox="0 0 64 64">
+        <defs>
+          <radialGradient id="luxRose" cx="45%" cy="40%" r="58%">
+            <stop offset="0%" stop-color="#ffb3c1"/>
+            <stop offset="45%" stop-color="#e11d48"/>
+            <stop offset="100%" stop-color="#590a18"/>
+          </radialGradient>
+        </defs>
+        <path d="M32 58 C30 47, 30 39, 32 31" stroke="#15803d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M30 46 C22 42, 16 44, 14 48 C21 50, 27 49, 30 46 Z" fill="#166534"/>
+        <path d="M33 42 C41 38, 47 40, 49 44 C42 46, 36 45, 33 42 Z" fill="#14532d"/>
+        <circle cx="32" cy="24" r="15" fill="url(#luxRose)"/>
+        <path d="M23 22 C26 14, 38 14, 41 22 C43 28, 37 35, 32 35 C27 35, 21 28, 23 22 Z" fill="#9f1239" opacity="0.76"/>
+        <path d="M27 21 C30 17, 35 17, 37 22 C38 25, 35 29, 32 29 C29 29, 26 25, 27 21 Z" fill="#fb7185" opacity="0.78"/>
+        <path d="M30 23 C31 21, 34 22, 33 25 C32 27, 29 25, 30 23 Z" fill="#fff1f2" opacity="0.92"/>
+      </svg>
+    </div>
+
+    <div class="issue-line">New Year Surprise · From Mehrooz · For Madam Arwa</div>
+
+    <div class="congrats-badge">🎉 Congratulations 🎉</div>
+
+    <h1 class="card-title">Happy New Year</h1>
+    <div class="honorific">A Special Surprise For</div>
+    <div class="signature-name">Arwa</div>
+    <div class="sender-tag">With Warm Wishes — Mehrooz</div>
+
+    <div class="gold-divider"></div>
+
+    <div class="spread">
+      <div class="frame frame-tall">
+        <div class="frame-inner">
+          <span class="frame-index">I</span>
+          <img src="photo1.jpg" alt="Madam Arwa Portrait" onerror="this.style.opacity='0.15'" />
+          <span class="frame-label">Arwa · Grace & Elegance</span>
+        </div>
+      </div>
+      <div class="frame frame-mid">
+        <div class="frame-inner">
+          <span class="frame-index">II</span>
+          <img src="photo2.jpg" alt="Madam Arwa Celebration" onerror="this.style.opacity='0.15'" />
+          <span class="frame-label">Arwa · A Timeless Smile</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose-panel">
+      <span id="typeText"></span><span class="cursor" id="cursor"></span>
+    </div>
+
+    <section class="poetry-wrap" id="poetryWrap" aria-label="An Ode to Grace">
+      <div class="poetry-heading">An Ode to Grace · Nazrana-e-Khaas</div>
+      <div class="poem-lines">
+        <span class="poem-line gold">Guzarte lamhon ki dhund mein bhi jo qaim rahe,</span>
+        <span class="poem-line">Woh aap ki izzat aur meri wafa ke charagh hain.</span>
+        <span class="poem-line">Faaslon ne raste badle, magar rishton ki rooh nahi,</span>
+        <span class="poem-line gold">Aap ki muskurahat par aaj bhi sadiyon ke phool khilte hain.</span>
+        <span class="poem-line">Naya saal aap ke aangan mein sukoon aur ujala laye,</span>
+        <span class="poem-line">Har dukh dhul jaye, har dua qubool ho, aur har khushi aap ko paaye.</span>
+        <span class="poem-line crimson">— Yeh surkh gulab, yeh sitaron ka noor, aur dil ka ehtram —</span>
+        <span class="poem-line crimson">Sirf Madam Arwa ki shaan mein ek khaas salaam.</span>
+      </div>
+    </section>
+
+    <div class="cta-row">
+      <button class="cta" id="surpriseBtn" type="button">Unfold Surprise Note</button>
+      <button class="cta cta-rose" id="blessingBtn" type="button">🌹 Send Blessing</button>
+    </div>
+
+    <!-- FINAL LETTER SIGNED BY MEHROOZ -->
+    <div class="final-letter-wrap" id="finalWrap">
+      <div class="final-letter">
+        <span class="letter-greeting">Meri Pyari Madam Arwa,</span>
+
+        <span class="letter-highlight">Congratulations &amp; Happy New Year!</span> Main aap ko pyar se <span class="letter-highlight">“Madam”</span> kehta hoon, magar sach yeh hai ke aap meri zindagi ka sab se aham aur sab se qeemti hissa hain. <span class="letter-highlight">Aap mere liye sab kuch hain — sab se zyada important, sab se zyada khaas.</span>
+
+        Zindagi ke is naye safar mein, faasle chahe kitne bhi hon, meri duayein, meri izzat aur mera ehsas hamesha aap ke saath rahenge. Aap ki muskurahat meri sab se pyari dua hai.
+
+        Allah Ta'ala is naye saal ko aap ke liye rehmaton, sukoon, khushiyon aur be-panah kamyabi ka saal banaye. Har tamanna qubool ho, har gham aap se door rahe, aur aap hamesha muskurati rahein. Ameen.
+
+        <div class="letter-sign-block">
+          <span class="letter-sign-label">With all my heart & respect — From</span>
+          <span class="letter-sign">Mehrooz</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast">🎉 Congratulations Madam Arwa — From Mehrooz</div>
+  <div class="tap-hint" id="tapHint">🎵 Tap anywhere to enable music</div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    /* ================= CANVAS SETUP ================= */
+    const starsCanvas = document.getElementById("stars");
+    const goldCanvas = document.getElementById("goldDust");
+    const petalsCanvas = document.getElementById("petals");
+    const confettiCanvas = document.getElementById("confetti");
+    const fireworksCanvas = document.getElementById("fireworks");
+
+    const sctx = starsCanvas.getContext("2d");
+    const gctx = goldCanvas.getContext("2d");
+    const pctx = petalsCanvas.getContext("2d");
+    const cctx = confettiCanvas.getContext("2d");
+    const fctx = fireworksCanvas.getContext("2d");
+
+    let stars = [];
+    let dust = [];
+    let petals = [];
+    let confetti = [];
+    let confettiActive = false;
+    let sparks = [];
+    let cursorSparks = [];
+
+    function resizeAll() {
+      [starsCanvas, goldCanvas, petalsCanvas, confettiCanvas, fireworksCanvas].forEach((c) => {
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+      });
+    }
+    resizeAll();
+    window.addEventListener("resize", resizeAll);
+
+    /* ================= DIAMOND STARFIELD ================= */
+    function initStars() {
+      stars = [];
+      const count = Math.min(90, Math.floor(window.innerWidth / 14));
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * starsCanvas.width,
+          y: Math.random() * starsCanvas.height,
+          r: Math.random() * 1.1 + 0.3,
+          alpha: Math.random() * 0.6 + 0.2,
+          twinkle: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.025 + 0.008
+        });
+      }
+    }
+
+    function drawStars() {
+      sctx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+      stars.forEach((s) => {
+        s.twinkle += s.speed;
+        sctx.globalAlpha = s.alpha * (0.5 + 0.5 * Math.sin(s.twinkle));
+        sctx.fillStyle = "#fff8e6";
+        sctx.beginPath();
+        sctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        sctx.fill();
+        sctx.globalAlpha = 1;
+      });
+      requestAnimationFrame(drawStars);
+    }
+
+    /* ================= GOLD DUST ================= */
+    function initDust() {
+      dust = [];
+      const count = Math.min(82, Math.floor(window.innerWidth / 15));
+      for (let i = 0; i < count; i++) {
+        dust.push({
+          x: Math.random() * goldCanvas.width,
+          y: Math.random() * goldCanvas.height,
+          r: Math.random() * 1.9 + 0.5,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -Math.random() * 0.35 - 0.1,
+          alpha: Math.random() * 0.55 + 0.18,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function drawDust() {
+      gctx.clearRect(0, 0, goldCanvas.width, goldCanvas.height);
+      dust.forEach((d) => {
+        d.x += d.vx + Math.sin(d.phase) * 0.15;
+        d.y += d.vy;
+        d.phase += 0.02;
+        if (d.y < -10) { d.y = goldCanvas.height + 10; d.x = Math.random() * goldCanvas.width; }
+        if (d.x < -10) d.x = goldCanvas.width + 10;
+        if (d.x > goldCanvas.width + 10) d.x = -10;
+
+        gctx.globalAlpha = d.alpha * (0.7 + 0.3 * Math.sin(d.phase));
+        gctx.fillStyle = "#fbf0cf";
+        gctx.beginPath();
+        gctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        gctx.fill();
+        gctx.globalAlpha = 1;
+      });
+      requestAnimationFrame(drawDust);
+    }
+
+    /* ================= RED ROSE PETALS ================= */
+    function spawnPetal(x, y) {
+      const palette = ["#9e1b32", "#c9184a", "#e11d48", "#660d1f", "#fb7185"];
+      petals.push({
+        x: x !== undefined ? x : Math.random() * petalsCanvas.width,
+        y: y !== undefined ? y : -28,
+        size: Math.random() * 10 + 7,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        vy: Math.random() * 1.5 + 0.8,
+        vx: Math.random() * 0.8 - 0.4,
+        rot: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.045,
+        phase: Math.random() * Math.PI * 2,
+        alpha: Math.random() * 0.35 + 0.58
+      });
+    }
+
+    function drawPetal(ctx, s) {
+      ctx.beginPath();
+      ctx.moveTo(0, -s);
+      ctx.bezierCurveTo(s * 0.92, -s * 0.52, s * 0.82, s * 0.72, 0, s);
+      ctx.bezierCurveTo(-s * 0.82, s * 0.72, -s * 0.92, -s * 0.52, 0, -s);
+      ctx.closePath();
+    }
+
+    function drawPetals() {
+      pctx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height);
+      petals.forEach((p, i) => {
+        p.y += p.vy;
+        p.x += Math.sin(p.phase) * 0.5 + p.vx;
+        p.rot += p.spin;
+        p.phase += 0.035;
+        if (p.y > petalsCanvas.height + 32) { petals.splice(i, 1); return; }
+
+        pctx.save();
+        pctx.translate(p.x, p.y);
+        pctx.rotate(p.rot);
+        pctx.globalAlpha = p.alpha;
+
+        const g = pctx.createRadialGradient(0, 0, 1, 0, 0, p.size * 1.25);
+        g.addColorStop(0, "#ffd6de");
+        g.addColorStop(0.4, p.color);
+        g.addColorStop(1, "#3b0510");
+
+        pctx.fillStyle = g;
+        drawPetal(pctx, p.size * 0.68);
+        pctx.fill();
+
+        pctx.strokeStyle = "rgba(255,255,255,0.18)";
+        pctx.lineWidth = 0.6;
+        pctx.beginPath();
+        pctx.moveTo(0, -p.size * 0.5);
+        pctx.lineTo(0, p.size * 0.55);
+        pctx.stroke();
+        pctx.restore();
+      });
+      requestAnimationFrame(drawPetals);
+    }
+
+    function petalShower(count = 110) {
+      for (let i = 0; i < count; i++) {
+        spawnPetal(Math.random() * petalsCanvas.width, Math.random() * -petalsCanvas.height * 0.45);
+      }
+    }
+
+    /* ================= CONFETTI ================= */
+    function addConfetti(count = 160) {
+      confettiActive = true;
+      const colors = ["#fbf0cf", "#d4af37", "#e11d48", "#8b1e31", "#ffffff"];
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: Math.random() * confettiCanvas.width,
+          y: Math.random() * -confettiCanvas.height,
+          w: Math.random() * 5 + 3,
+          h: Math.random() * 10 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: Math.random() * 2.4 + 1.2,
+          rot: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.12,
+          sway: Math.random() * 0.9 + 0.2
+        });
+      }
+    }
+
+    function drawConfetti() {
+      if (!confettiActive) return;
+      cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confetti.forEach((c) => {
+        c.y += c.vy;
+        c.x += Math.sin(c.rot) * c.sway;
+        c.rot += c.spin;
+        if (c.y > confettiCanvas.height + 30) {
+          c.y = -30;
+          c.x = Math.random() * confettiCanvas.width;
+        }
+        cctx.save();
+        cctx.translate(c.x, c.y);
+        cctx.rotate(c.rot);
+        cctx.fillStyle = c.color;
+        cctx.globalAlpha = 0.86;
+        cctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        cctx.restore();
+      });
+      requestAnimationFrame(drawConfetti);
+    }
+
+    /* ================= FIREWORKS ================= */
+    function launchFirework(x, y) {
+      const colors = ["#fbf0cf", "#d4af37", "#e11d48", "#fb7185", "#ffffff"];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const count = 66;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.1;
+        const speed = Math.random() * 3.9 + 1.6;
+        sparks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color,
+          size: Math.random() * 1.9 + 1
+        });
+      }
+    }
+
+    function drawFireworks() {
+      fctx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+      const all = sparks.concat(cursorSparks);
+      all.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03;
+        p.vx *= 0.982;
+        p.vy *= 0.982;
+        p.life -= p.cursor ? 0.035 : 0.011;
+        if (p.life <= 0) return;
+
+        fctx.globalAlpha = p.life;
+        fctx.fillStyle = p.color;
+        fctx.beginPath();
+        fctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fctx.fill();
+        fctx.globalAlpha = 1;
+      });
+
+      sparks = sparks.filter((p) => p.life > 0);
+      cursorSparks = cursorSparks.filter((p) => p.life > 0);
+      requestAnimationFrame(drawFireworks);
+    }
+
+    window.addEventListener("mousemove", (e) => {
+      if (window.innerWidth < 768) return;
+      if (Math.random() > 0.38) return;
+      cursorSparks.push({
+        x: e.clientX + (Math.random() - 0.5) * 10,
+        y: e.clientY + (Math.random() - 0.5) * 10,
+        vx: (Math.random() - 0.5) * 0.8,
+        vy: (Math.random() - 0.5) * 0.8 - 0.2,
+        life: 1,
+        color: Math.random() > 0.5 ? "#fbf0cf" : "#d4af37",
+        size: Math.random() * 1.5 + 0.6,
+        cursor: true
+      });
+    });
+
+    initStars();
+    initDust();
+    drawStars();
+    drawDust();
+    drawPetals();
+    drawFireworks();
+    setInterval(() => spawnPetal(), 390);
+
+    /* =========================================================
+       FESTIVE AUDIO ENGINE — Happy New Year Song (Auto on open)
+       ========================================================= */
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicLabel = document.getElementById("musicLabel");
+    const tapHint = document.getElementById("tapHint");
+
+    let audioCtx = null;
+    let masterGain = null;
+    let musicWanted = false;
+    let bgPlaying = false;
+    let festivePlaying = false;
+    let festiveGain = null;
+    let festiveLoopTimeout = null;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.65;
+        masterGain.connect(audioCtx.destination);
+      }
+    }
+
+    function updateMusicUI(on) {
+      if (on) {
+        musicBtn.classList.add("playing");
+        musicLabel.textContent = "Sound On";
+      } else {
+        musicBtn.classList.remove("playing");
+        musicLabel.textContent = "Sound Off";
+      }
+    }
+
+    function showTapHint(text) {
+      tapHint.textContent = text || "🎵 Tap anywhere to play Happy New Year song";
+      tapHint.classList.add("show");
+    }
+
+    function hideTapHint() {
+      tapHint.classList.remove("show");
+    }
+
+    const BEAT = 0.42;
+    const MELODY = [
+      [392.00, 0.5],
+      [523.25, 0.5], [523.25, 0.5], [659.25, 0.5], [587.33, 0.5],
+      [523.25, 0.5], [587.33, 0.5], [659.25, 0.5], [523.25, 0.5],
+      [523.25, 0.5], [587.33, 0.5], [659.25, 1.0], [783.99, 1.0],
+      [659.25, 0.5], [587.33, 0.5], [523.25, 0.5], [523.25, 0.5],
+      [587.33, 0.5], [659.25, 0.5], [523.25, 0.5], [523.25, 0.5],
+      [392.00, 0.5],
+      [523.25, 0.5], [523.25, 0.5], [659.25, 0.5], [587.33, 0.5],
+      [523.25, 0.5], [587.33, 0.5], [659.25, 0.5], [523.25, 0.5],
+      [523.25, 0.5], [587.33, 0.5], [659.25, 1.0], [783.99, 1.0],
+      [659.25, 0.5], [587.33, 0.5], [523.25, 0.5], [523.25, 0.5],
+      [587.33, 0.5], [659.25, 0.5], [523.25, 0.5], [523.25, 1.5],
+      [523.25, 0.5], [659.25, 0.5], [783.99, 0.5], [1046.5, 1.0],
+      [783.99, 0.5], [1046.5, 2.0]
+    ];
+
+    function scheduleBell(freq, when, dur, vol, target) {
+      const o1 = audioCtx.createOscillator();
+      const o2 = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      const g2 = audioCtx.createGain();
+
+      o1.type = "sine";
+      o2.type = "sine";
+      o1.frequency.value = freq;
+      o2.frequency.value = freq * 2.01;
+      g2.gain.value = 0.28;
+
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), when + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+
+      o1.connect(g);
+      o2.connect(g2);
+      g2.connect(g);
+      g.connect(target);
+
+      o1.start(when);
+      o2.start(when);
+      o1.stop(when + dur + 0.05);
+      o2.stop(when + dur + 0.05);
+    }
+
+    function schedulePad(freqs, when, dur, vol, target) {
+      freqs.forEach((f) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "triangle";
+        o.frequency.value = f;
+
+        g.gain.setValueAtTime(0.0001, when);
+        g.gain.linearRampToValueAtTime(vol, when + 0.35);
+        g.gain.linearRampToValueAtTime(0.0001, when + dur);
+
+        o.connect(g);
+        g.connect(target);
+        o.start(when);
+        o.stop(when + dur + 0.05);
+      });
+    }
+
+    function startFestiveMelody() {
+      if (festivePlaying) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+
+      festivePlaying = true;
+      festiveGain = audioCtx.createGain();
+      festiveGain.gain.value = 0.9;
+      festiveGain.connect(masterGain);
+
+      scheduleMelodyCycle();
+    }
+
+    function scheduleMelodyCycle() {
+      if (!festivePlaying || !audioCtx) return;
+
+      const start = audioCtx.currentTime + 0.06;
+      let t = start;
+
+      scheduleBell(1046.5, start, 0.6, 0.16, festiveGain);
+      scheduleBell(1318.5, start + 0.12, 0.6, 0.12, festiveGain);
+
+      const chords = [
+        [261.63, 329.63, 392.00],
+        [261.63, 329.63, 392.00],
+        [349.23, 440.00, 523.25],
+        [392.00, 493.88, 587.33]
+      ];
+
+      let chordIndex = 0;
+      let nextChordBeat = 0;
+      let beatCursor = 0;
+
+      for (const [freq, beats] of MELODY) {
+        const dur = beats * BEAT;
+        const when = t;
+
+        while (beatCursor >= nextChordBeat) {
+          const chord = chords[chordIndex % chords.length];
+          schedulePad(chord, when, 4 * BEAT * 0.95, 0.045, festiveGain);
+          chordIndex++;
+          nextChordBeat += 4;
+        }
+
+        if (freq > 0) {
+          scheduleBell(freq, when, Math.min(dur * 1.05, 0.9), 0.22, festiveGain);
+        }
+
+        t += dur;
+        beatCursor += beats;
+      }
+
+      const totalDurationMs = (t - start) * 1000;
+      festiveLoopTimeout = setTimeout(() => {
+        if (festivePlaying) scheduleMelodyCycle();
+      }, Math.max(500, totalDurationMs - 80));
+    }
+
+    function stopFestiveMelody() {
+      festivePlaying = false;
+      if (festiveLoopTimeout) {
+        clearTimeout(festiveLoopTimeout);
+        festiveLoopTimeout = null;
+      }
+      if (festiveGain) {
+        try {
+          festiveGain.gain.value = 0;
+          festiveGain.disconnect();
+        } catch (e) {}
+        festiveGain = null;
+      }
+    }
+
+    function startAudioPlayback() {
+      if (!musicWanted) return;
+      if (bgPlaying || festivePlaying) return;
+
+      ensureAudioCtx();
+      if (!audioCtx) {
+        bgMusic.play().catch(() => {});
+        return;
+      }
+
+      if (audioCtx.state !== "running") {
+        audioCtx.resume().catch(() => {});
+        showTapHint("🎵 Tap anywhere to play Happy New Year song");
+        return;
+      }
+
+      startFestiveMelody();
+
+      bgMusic.volume = 0.55;
+      let p = null;
+      try { p = bgMusic.play(); } catch (e) {}
+
+      if (p && p.then) {
+        p.then(() => {
+          bgPlaying = true;
+          stopFestiveMelody();
+          hideTapHint();
+        }).catch((err) => {
+          if (err && err.name === "NotAllowedError") {
+            showTapHint("🎵 Tap anywhere to play Happy New Year song");
+          } else {
+            hideTapHint();
+          }
+        });
+      } else {
+        hideTapHint();
+      }
+    }
+
+    function enableMusic() {
+      musicWanted = true;
+      ensureAudioCtx();
+      updateMusicUI(true);
+
+      if (!audioCtx) {
+        bgMusic.play().catch(() => {});
+        return;
+      }
+
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().then(() => {
+          hideTapHint();
+          startAudioPlayback();
+        }).catch(() => {
+          showTapHint("🎵 Tap anywhere to play Happy New Year song");
+        });
+
+        setTimeout(() => {
+          if (musicWanted && audioCtx && audioCtx.state === "suspended") {
+            showTapHint("🎵 Tap anywhere to play Happy New Year song");
+          }
+        }, 400);
+      } else {
+        hideTapHint();
+        startAudioPlayback();
+      }
+    }
+
+    function disableMusic() {
+      musicWanted = false;
+      bgPlaying = false;
+      bgMusic.pause();
+      stopFestiveMelody();
+      updateMusicUI(false);
+      hideTapHint();
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (musicWanted) disableMusic();
+      else enableMusic();
+    });
+
+    bgMusic.addEventListener("error", () => {
+      if (musicWanted && !bgPlaying && !festivePlaying && audioCtx && audioCtx.state === "running") {
+        startFestiveMelody();
+      }
+    });
+
+    function unlockOnGesture() {
+      ensureAudioCtx();
+      if (!audioCtx) return;
+
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().then(() => {
+          hideTapHint();
+          if (musicWanted && !bgPlaying && !festivePlaying) {
+            startAudioPlayback();
+          }
+        }).catch(() => {});
+      } else {
+        hideTapHint();
+        if (musicWanted && !bgPlaying && !festivePlaying) {
+          startAudioPlayback();
+        }
+      }
+    }
+
+    window.addEventListener("pointerdown", unlockOnGesture, { passive: true });
+    window.addEventListener("touchstart", unlockOnGesture, { passive: true });
+    window.addEventListener("keydown", unlockOnGesture);
+
+    window.addEventListener("load", () => {
+      ensureAudioCtx();
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      showTapHint("🎵 Tap anywhere to enable Happy New Year music");
+      setTimeout(() => {
+        if (audioCtx && audioCtx.state === "running") hideTapHint();
+      }, 1200);
+    });
+
+    /* ================= OPEN ENVELOPE & REVEAL ================= */
+    const stageOne = document.getElementById("stageOne");
+    const luxEnvelope = document.getElementById("luxEnvelope");
+    const editorialCard = document.getElementById("editorialCard");
+    const poetryWrap = document.getElementById("poetryWrap");
+    const poemLines = document.querySelectorAll(".poem-line");
+
+    const messageText = `Congratulations & Happy New Year, Madam Arwa!
+
+Aap ko main pyar se Madam kehta hoon, lekin aap meri zindagi ka sab se important hissa hain — mera sab kuch. Yeh naya saal aap ke liye sukoon, izzat aur be-panah khushiyon ka ho.
+
+— From Mehrooz`;
+
+    let opened = false;
+
+    function openSurprise() {
+      if (opened) return;
+      opened = true;
+      clearInterval(countdownTimer);
+
+      luxEnvelope.classList.add("open");
+      enableMusic();
+
+      setTimeout(() => {
+        petalShower(140);
+        addConfetti(175);
+        drawConfetti();
+
+        const pts = [
+          [window.innerWidth * 0.22, window.innerHeight * 0.26],
+          [window.innerWidth * 0.78, window.innerHeight * 0.30],
+          [window.innerWidth * 0.50, window.innerHeight * 0.20],
+          [window.innerWidth * 0.18, window.innerHeight * 0.58],
+          [window.innerWidth * 0.82, window.innerHeight * 0.58]
+        ];
+        pts.forEach(([x, y], i) => {
+          setTimeout(() => launchFirework(x, y), i * 320);
+        });
+
+        stageOne.classList.add("hide");
+        setTimeout(() => {
+          editorialCard.classList.add("show");
+          startTypewriter();
+          attachTilt();
+
+          setTimeout(() => {
+            poetryWrap.classList.add("visible");
+            poemLines.forEach((line, idx) => {
+              setTimeout(() => line.classList.add("reveal"), idx * 430);
+            });
+          }, 600);
+        }, 620);
+      }, 560);
+    }
+
+    luxEnvelope.addEventListener("click", openSurprise);
+
+    /* ================= 10 → 1 COUNTDOWN (AUTO OPEN) ================= */
+    const cdDigit = document.getElementById("cdDigit");
+    const ringArc = document.getElementById("ringArc");
+    const orbitDot = document.getElementById("orbitDot");
+    const envHint = document.getElementById("envHint");
+    const circumference = 2 * Math.PI * 54;
+
+    ringArc.style.strokeDasharray = circumference;
+    ringArc.style.strokeDashoffset = 0;
+
+    let remaining = 10;
+    cdDigit.textContent = remaining;
+
+    const countdownTimer = setInterval(() => {
+      remaining--;
+      if (remaining > 0) {
+        cdDigit.textContent = remaining;
+        const progress = (10 - remaining) / 10;
+        ringArc.style.strokeDashoffset = circumference * progress;
+        orbitDot.style.transform = `rotate(${progress * 360}deg)`;
+        envHint.textContent = `Surprise opens for Arwa in ${remaining}s · Tap to Open`;
+      } else {
+        cdDigit.textContent = "0";
+        ringArc.style.strokeDashoffset = circumference;
+        orbitDot.style.transform = `rotate(360deg)`;
+        envHint.textContent = "Opening Madam Arwa's Surprise...";
+        clearInterval(countdownTimer);
+        openSurprise();
+      }
+    }, 1000);
+
+    /* ================= TYPEWRITER ================= */
+    const typeText = document.getElementById("typeText");
+    const cursor = document.getElementById("cursor");
+    const surpriseBtn = document.getElementById("surpriseBtn");
+    const blessingBtn = document.getElementById("blessingBtn");
+
+    function startTypewriter() {
+      let i = 0;
+      const speed = 33;
+      function type() {
+        if (i < messageText.length) {
+          typeText.textContent += messageText.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        } else {
+          cursor.style.display = "none";
+          surpriseBtn.classList.add("show");
+          blessingBtn.classList.add("show");
+        }
+      }
+      type();
+    }
+
+    /* ================= FINAL 3D SURPRISE NOTE + AUTO SCROLL UP ================= */
+    const finalWrap = document.getElementById("finalWrap");
+
+    surpriseBtn.addEventListener("click", () => {
+      finalWrap.classList.toggle("show");
+
+      if (finalWrap.classList.contains("show")) {
+        surpriseBtn.textContent = "Sealed With Love & Respect";
+
+        setTimeout(() => {
+          try {
+            finalWrap.scrollIntoView({ behavior: "smooth", block: "center" });
+          } catch (e) {}
+          const cardTop = editorialCard.offsetTop;
+          const targetTop = finalWrap.offsetTop - cardTop - 16;
+          editorialCard.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: "smooth"
+          });
+        }, 180);
+
+        petalShower(100);
+        for (let i = 0; i < 7; i++) {
+          setTimeout(() => {
+            launchFirework(
+              Math.random() * window.innerWidth,
+              Math.random() * window.innerHeight * 0.6
+            );
+          }, i * 230);
+        }
+        addConfetti(90);
+        if (!confettiActive) drawConfetti();
+      } else {
+        surpriseBtn.textContent = "Unfold Surprise Note";
+      }
+    });
+
+    /* ================= SEND BLESSING ================= */
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+
+    blessingBtn.addEventListener("click", () => {
+      petalShower(52);
+      addConfetti(52);
+      if (!confettiActive) drawConfetti();
+      launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.35);
+
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    });
+
+    /* ================= SUBTLE 3D TILT ================= */
+    function attachTilt() {
+      let raf = null;
+      editorialCard.addEventListener("mousemove", (e) => {
+        const rect = editorialCard.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          editorialCard.style.transform =
+            `perspective(1100px) rotateY(${px * 3.2}deg) rotateX(${-py * 3.2}deg) scale(1)`;
+        });
+      });
+
+      editorialCard.addEventListener("mouseleave", () => {
+        editorialCard.style.transform = "translateY(0) scale(1) rotateX(0deg)";
+      });
+    }
+  </script>
+</body>
+</html>
